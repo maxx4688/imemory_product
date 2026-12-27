@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iMemory: photos you keep as cards, for Mac and Android</title>
+<meta name="description" content="Take a photo and watch it develop on its own keepsake card. Nine card shapes, your own quote, the place it happened. Download iMemory for Mac and Android.">
+<meta name="theme-color" content="#00665c">
+<meta property="og:title" content="iMemory">
+<meta property="og:description" content="Take a photo. Keep it as a card. For Mac and Android.">
+<link rel="icon" href="images/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="80 80 352 352">
+    <path d="M256 118.35A137.65 137.65 0 1 1 118.35 256" fill="none" stroke="currentColor" stroke-width="54.5" stroke-linecap="round"/>
+    <circle cx="256" cy="256" r="71.4" fill="currentColor"/>
+    <path class="star" fill="currentColor" d="M137.76 137.21C143.01 131.87 148.19 101.98 156.66 102.44C165.13 102.9 168.76 129.57 174.3 136.19C179.84 142.81 209.58 146.68 210.17 155.3C210.76 163.92 181.26 168.76 175.73 173.88C170.2 179 165.38 208.86 156.62 209.21C147.86 209.56 143.55 178.9 137.34 173.97C131.13 169.04 104.26 164.88 102.42 156.89C100.58 148.9 132.51 142.55 137.76 137.21Z"/>
+  </symbol>
+  <symbol id="i-place" viewBox="0 0 24 24"><path d="M21 3 3 10.5l8 2.5 2.5 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-date" viewBox="0 0 24 24"><path d="M3.5 5h17v15h-17zM3.5 9.5h17M8 2.8V6M16 2.8V6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path d="M5 3.5h14a2.5 2.5 0 0 1 2.5 2.5v8.5A2.5 2.5 0 0 1 19 17h-7l-4.5 4V17H5a2.5 2.5 0 0 1-2.5-2.5V6A2.5 2.5 0 0 1 5 3.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M8 8.2h2.8v2.6L9.5 13H8.2l.8-2H8zM13.2 8.2H16v2.6L14.7 13h-1.3l.8-2h-1z" fill="currentColor"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12m-5-5 5 5 5-5M5 20h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3.5 9.2v5.6a1 1 0 0 0 1 1h3l4.3 3.7a.7.7 0 0 0 1.2-.5V5a.7.7 0 0 0-1.2-.5L7.5 8.2h-3a1 1 0 0 0-1 1z" fill="currentColor"/><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="w1" d="M16 9.2a4 4 0 0 1 0 5.6"/><path class="w2" d="M18.7 6.5a7.8 7.8 0 0 1 0 11"/></g></symbol>
+</svg>
+
+<a class="skip" href="#download">Skip to downloads</a>
+
+<header class="hero">
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#top" aria-label="iMemory, home"><svg class="mark" aria-hidden="true"><use href="#mark"/></svg><span class="sign">iMemory</span></a>
+    <div class="nav-links">
+      <a class="wide" href="#shapes">Card shapes</a>
+      <a class="wide" href="#apps">The apps</a>
+      <a class="btn btn-small" href="#download">Download</a>
+    </div>
+  </nav>
+
+  <div class="hero-in" id="top">
+    <div class="hero-copy">
+      <h1><span>Take a photo</span> <span>Keep it as a <em>Card</em></span></h1>
+      <p class="lede">iMemory turns each photo into a small keepsake, with the date, the place and a line in your own words.</p>
+      <div class="cta">
+        <a class="btn btn-paper" data-get="mac" href="downloads/iMemory-1.0.0-mac.zip" download><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
+        <a class="btn btn-line" data-get="android" href="downloads/iMemory-1.0.0-android.apk" download><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Android</a>
+      </div>
+      <p class="fine">Needs macOS 26 or Android 7. <a href="#download">Older Mac?</a></p>
+    </div>
+
+    <div class="stage">
+      <div class="pile" id="pile" aria-live="polite"></div>
+      <button class="shutter" id="shutter" type="button" aria-label="Take the next photo"><svg aria-hidden="true"><use href="#mark"/></svg></button>
+      <p class="shutter-hint" aria-hidden="true">Press the shutter</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="shapes" id="shapes">
+    <div class="shapes-in">
+      <div class="bench" id="bench"></div>
+      <div class="panel">
+        <h2>Nine ways to cut a <em>Memory</em></h2>
+        <p>This is the real card, with the same outlines the app uses. Pick a shape, then write on it.</p>
+        <fieldset class="picker" id="picker"><legend>Card shape</legend></fieldset>
+        <div class="fields">
+          <label>Quote<input id="f-quote" type="text" maxlength="60" value="He owns the table now." autocomplete="off"></label>
+          <label>Location<input id="f-place" type="text" maxlength="28" value="Home" placeholder="Add a place" autocomplete="off"></label>
+          <label class="switch"><span>Show app logo</span><input id="f-logo" type="checkbox" role="switch" checked></label>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="apps" id="apps">
+    <div class="apps-head">
+      <h2><span>At <em>Home</em> on your Mac</span> <span class="outline">Quick on your phone</span></h2>
+      <p>Frame the shot, press the shutter, and your photo opens on its own card, ready to shape and caption.</p>
+    </div>
+    <div class="devices">
+      <figure class="win">
+        <img src="images/mac-customize.png" width="1932" height="1264" loading="lazy" alt="iMemory on a Mac: a stamp-shaped card in the middle of the window, with card shape, quote and location controls in the side panel.">
+      </figure>
+      <figure class="phone">
+        <img src="images/android-gallery.png" width="720" height="1564" loading="lazy" alt="iMemory on Android: a gallery of memory cards in stamp, wave, ticket and rounded shapes.">
+      </figure>
+    </div>
+    <div class="facts">
+      <div>
+        <h3>Out of the app in one drag</h3>
+        <p>On the Mac, drag a card straight into a message or a document, share it, or save it to Downloads. Cards export about 2,000 pixels wide.</p>
+      </div>
+      <div>
+        <h3>Yours alone</h3>
+        <p>Photos and cards are stored on your device. Your location is only used to write the place on a card, and you can always type your own.</p>
+      </div>
+      <div class="sounds">
+        <h3>Five shutter sounds</h3>
+        <p>Pick the click you like. Go on, try them.</p>
+        <div class="keys" id="keys">
+          <button type="button" data-s="audio"><svg aria-hidden="true"><use href="#i-sound"/></svg>Classic</button>
+          <button type="button" data-s="audio1"><svg aria-hidden="true"><use href="#i-sound"/></svg>Click 1</button>
+          <button type="button" data-s="audio2"><svg aria-hidden="true"><use href="#i-sound"/></svg>Click 2</button>
+          <button type="button" data-s="audio3"><svg aria-hidden="true"><use href="#i-sound"/></svg>Click 3</button>
+          <button type="button" data-s="audio4"><svg aria-hidden="true"><use href="#i-sound"/></svg>Click 4</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="download" id="download">
+    <h2>Start your <em>Collection</em></h2>
+    <div class="tickets">
+      <article class="tk tk-main">
+        <div class="tk-body">
+          <h3><em>iMemory</em> for Mac</h3>
+          <p>Built with SwiftUI for the newest macOS. Choose this one if your Mac can run it.</p>
+          <dl><div><dt>Needs</dt><dd>macOS 26 or later</dd></div><div><dt>Runs on</dt><dd>Apple silicon and Intel</dd></div><div><dt>Size</dt><dd>2.7 MB</dd></div></dl>
+        </div>
+        <a class="btn btn-teal" href="downloads/iMemory-1.0.0-mac.zip" download><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Mac</a>
+      </article>
+      <article class="tk">
+        <div class="tk-body">
+          <h3><em>iMemory</em> for older Macs</h3>
+          <p>Built with Flutter. The same nine card shapes, on Macs that can’t update to macOS 26.</p>
+          <dl><div><dt>Needs</dt><dd>macOS 12 or later</dd></div><div><dt>Runs on</dt><dd>Apple silicon and Intel</dd></div><div><dt>Size</dt><dd>21 MB</dd></div></dl>
+        </div>
+        <a class="btn btn-ink" href="downloads/iMemory-1.0.0-mac-flutter.zip" download><svg aria-hidden="true"><use href="#i-down"/></svg>Download for older Macs</a>
+      </article>
+      <article class="tk">
+        <div class="tk-body">
+          <h3><em>iMemory</em> for Android</h3>
+          <p>The camera in your pocket. Cards save straight to your gallery.</p>
+          <dl><div><dt>Needs</dt><dd>Android 7 or later</dd></div><div><dt>File</dt><dd>APK, installed by hand</dd></div><div><dt>Size</dt><dd>22 MB</dd></div></dl>
+        </div>
+        <a class="btn btn-ink" href="downloads/iMemory-1.0.0-android.apk" download><svg aria-hidden="true"><use href="#i-down"/></svg>Download for Android</a>
+      </article>
+    </div>
+    <details class="help">
+      <summary>Opening it for the first time</summary>
+      <div class="help-in">
+        <p><strong>On a Mac:</strong> unzip the file and move iMemory to Applications. iMemory isn’t from the App Store, so macOS stops the first launch. Open System Settings, go to Privacy &amp; Security, and choose Open Anyway next to iMemory.</p>
+        <p><strong>On Android:</strong> open the APK from your downloads. If your phone asks, allow your browser to install apps, then tap Install.</p>
+      </div>
+    </details>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="sign">iMemory</span>
+  <p>Version 1.0.0</p>
+  <p class="foot-links"><a href="https://www.maxx4688.qd.je">Meet the creator</a><a href="https://github.com/maxx4688/imemory">Source on GitHub</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
