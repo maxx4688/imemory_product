@@ -39,15 +39,29 @@ p { text-wrap: pretty; }
 
 /* Buttons */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .6em; min-height: 54px; padding: 0 26px; border-radius: 99px; border: 2px solid transparent; font: 500 1.0625rem/1 Outfit, sans-serif; text-decoration: none; white-space: nowrap; transition: transform .35s var(--out), background-color .2s, color .2s; }
-.btn svg { width: 1.2em; height: 1.2em; }
-.btn:hover { transform: scale(1.04); }
-.btn:active { transform: scale(.95); }
+.btn:active { transform: scale(.97); }
+/* Download buttons end in a small shutter. One filled button leads each group; the rest stay quiet. */
+.btn-get { --disc: var(--teal); --mark: #fff; --ring: #fff; justify-content: space-between; gap: 20px; min-height: 60px; padding: 0 7px 0 26px; border-width: 1px; letter-spacing: .005em; transition: transform .5s var(--out), box-shadow .5s var(--out), background-color .3s, border-color .3s, color .3s; }
+.disc { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; color: var(--mark); background: var(--disc); box-shadow: inset 0 0 0 2.5px var(--disc), inset 0 0 0 4px var(--ring); transition: background-color .3s, box-shadow .3s, color .3s, transform .5s var(--out); }
+.disc svg { width: 18px; height: 18px; }
+.btn-get:active .disc { transform: scale(.88); }
 .btn-paper { background: var(--paper); color: var(--teal-ink); }
-.btn-line { border-color: rgb(255 253 248 / .55); color: var(--paper); }
-.btn-line:hover { background: var(--paper); color: var(--teal-ink); }
-.btn-teal { background: var(--teal-deep); color: var(--paper); }
-.btn-ink { background: var(--ink); color: var(--paper); }
-.btn-small { min-height: 44px; padding: 0 20px; background: var(--teal-ink); color: var(--paper); font-size: 1rem; }
+.btn-paper:focus-visible { outline-color: var(--paper); }
+.btn-teal { --disc: var(--paper); --mark: var(--teal-deep); --ring: var(--teal-deep); background: var(--teal-deep); color: var(--paper); box-shadow: 0 1px 2px rgb(0 58 52 / .25), 0 10px 20px -10px rgb(0 58 52 / .7); }
+.btn-teal:focus-visible { outline-color: var(--teal-deep); }
+.btn-ink { --disc: var(--ink); --mark: var(--paper); --ring: var(--paper); border-color: rgb(33 31 31 / .28); color: var(--ink); }
+.btn-ink:focus-visible { outline-color: var(--ink); }
+@media (hover: hover) {
+  a.btn-get:hover .disc svg { animation: drop .6s var(--out); }
+  .btn-paper:hover { background: #d9ece3; }
+  .btn-teal:hover { transform: translateY(-2px); }
+  .btn-teal:hover { box-shadow: 0 2px 4px rgb(0 58 52 / .25), 0 14px 24px -10px rgb(0 58 52 / .8); }
+  .btn-ink:hover { --disc: var(--paper); --mark: var(--ink); --ring: var(--ink); background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .btn-teal:active { transform: scale(.97); }
+}
+/* The arrow falls out of the shutter and a fresh one follows it in. */
+@keyframes drop { 0% { transform: none; } 35% { transform: translateY(34px); } 35.01% { transform: translateY(-34px); } 100% { transform: none; } }
+.btn-small { min-height: 44px; padding: 0 20px; border: 1px solid rgb(255 253 248 / .45); color: var(--paper); font-size: 1rem; }
 
 /* Hero */
 .hero { position: relative; min-height: 100svh; color: var(--paper); background: radial-gradient(90% 90% at 76% 45%, #00756a, var(--teal-deep) 70%); overflow: hidden; display: flex; flex-direction: column; }
@@ -57,10 +71,31 @@ p { text-wrap: pretty; }
 .brand .sign { font-size: 1.75rem; padding-top: 4px; }
 .nav-links { display: flex; align-items: center; gap: 30px; }
 .nav-links .wide { text-decoration: none; }
-.nav-links .wide:hover { text-decoration: underline; }
+.nav-links a { transition: transform .35s var(--out), opacity .25s; }
+@media (hover: hover) { .nav-links a:hover { transform: scale(.94); opacity: .65; } }
+.nav-links a:active { transform: scale(.9); }
 .hero-in { flex: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 24px; padding: 0 var(--pad) 40px; max-width: 1560px; width: 100%; margin: 0 auto; }
 .lede { font-size: clamp(1.125rem, 1.5vw, 1.375rem); line-height: 1.5; max-width: 36ch; margin-top: 26px; text-wrap: balance; }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 34px; }
+.try { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 34px; }
+.try .btn { cursor: pointer; }
+.try .btn svg { flex: none; width: 20px; height: 20px; color: var(--teal-deep); }
+/* With a mouse: just the icon, and the label slides out on hover or keyboard focus. Touch has no hover, so it keeps the label. */
+@media (hover: hover) and (min-width: 561px) {
+  .try { flex-wrap: nowrap; }
+  .try .btn { flex: none; gap: 0; padding: 0 15px; transition: transform .35s var(--out), background-color .2s, padding .5s var(--out); }
+  .own-text { display: grid; grid-template-columns: 0fr; overflow: hidden; opacity: 0; transition: grid-template-columns .5s var(--out), opacity .25s; }
+  #own-label { min-width: 0; overflow: hidden; padding: .3em 0; text-indent: .6em; }
+  .try .btn:hover, .try .btn:focus-visible { padding: 0 24px; }
+  .try .btn:hover .own-text, .try .btn:focus-visible .own-text { grid-template-columns: 1fr; opacity: 1; }
+}
+/* Written straight onto the visitor's own card, in the card's typeface. */
+#own-line { --lit: #6fe6d0; flex: 1 1 240px; min-width: 0; max-width: 340px; height: 54px; padding: 0; border: 0; border-radius: 0; color: var(--paper); font: 1.375rem Soria, serif; caret-color: var(--lit); animation: line-in .7s var(--out);
+  background: linear-gradient(var(--lit), var(--lit)) 0 100% / 0 2px no-repeat, linear-gradient(rgb(255 253 248 / .5), rgb(255 253 248 / .5)) 0 100% / 100% 1px no-repeat; transition: background-size .5s var(--out); }
+/* Focus lights the underline. The clear outline still shows in high-contrast mode. */
+#own-line:focus { outline-color: transparent; background-size: 100% 2px, 100% 1px; }
+#own-line::placeholder { color: #cfe6de; opacity: 1; }
+#own-line[hidden] { display: none; }
+@keyframes line-in { from { opacity: 0; clip-path: inset(0 100% 0 0); } }
 .fine { margin-top: 18px; font-size: 1rem; color: #e8f6f1; }
 
 /* The card: laid out 372 wide like the app, scaled by --s */
@@ -154,7 +189,7 @@ p { text-wrap: pretty; }
 .download > * { max-width: 1240px; margin-inline: auto; }
 .tickets { margin-top: clamp(36px, 4vw, 60px); display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 22px; }
 /* The app's Ticket outline: rounded, with a bite either side of the tear line. */
-.tk { --cut: 104px; position: relative; background: var(--paper); color: var(--ink); border-radius: 20px; display: flex; flex-direction: column; padding: 32px 28px 25px;
+.tk { --cut: 110px; position: relative; background: var(--paper); color: var(--ink); border-radius: 20px; display: flex; flex-direction: column; padding: 32px 28px 25px;
   -webkit-mask: radial-gradient(circle 12px at 0 calc(100% - var(--cut)), #0000 11.5px, #000 12px) 0 0 / 51% 100% no-repeat, radial-gradient(circle 12px at 100% calc(100% - var(--cut)), #0000 11.5px, #000 12px) 100% 0 / 51% 100% no-repeat;
   mask: radial-gradient(circle 12px at 0 calc(100% - var(--cut)), #0000 11.5px, #000 12px) 0 0 / 51% 100% no-repeat, radial-gradient(circle 12px at 100% calc(100% - var(--cut)), #0000 11.5px, #000 12px) 100% 0 / 51% 100% no-repeat; }
 .tk::after { content: ""; position: absolute; left: 24px; right: 24px; bottom: calc(var(--cut) - 1px); height: 2px; background: repeating-linear-gradient(90deg, var(--teal) 0 5px, #0000 5px 10px); }
@@ -175,10 +210,21 @@ p { text-wrap: pretty; }
 .help-in p { max-width: 62ch; }
 .help strong { font-weight: 600; color: var(--paper); }
 
-.foot { background: var(--teal-ink); color: #d3ebe3; padding: 28px var(--pad) 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px; }
-.foot .sign { font-size: 2rem; color: var(--paper); padding-top: 6px; }
-.foot-links { margin-left: auto; display: flex; flex-wrap: wrap; gap: 8px 28px; }
-.foot-links a { padding: 8px 0; }
+/* The Stamp card's perforated edge (29px bites, 15px apart), cut into the section above. */
+.foot { --bite: 14.5px; color: var(--ink); padding: calc(var(--bite) + clamp(48px, 6vw, 80px)) var(--pad) 28px;
+  background: radial-gradient(circle at 50% 0, var(--teal-ink) calc(var(--bite) - .5px), #0000 calc(var(--bite) + .5px)) 0 0 / 44px 16px round no-repeat var(--paper); }
+.foot-in { max-width: 1240px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; gap: 40px 64px; }
+.foot .brand { width: fit-content; }
+.foot .mark { color: var(--teal); }
+.foot .sign { font-size: 2rem; padding-top: 6px; }
+.foot-brand p { margin-top: 18px; max-width: 26ch; color: #55605d; }
+.foot-nav { display: flex; flex-wrap: wrap; align-items: start; gap: 4px clamp(24px, 3vw, 44px); }
+.foot a:not(.brand) { display: inline-block; padding: 6px 0; color: #55605d; text-decoration: none; transition: color .2s; }
+.foot a:not(.brand):hover { color: var(--teal-deep); text-decoration: underline; }
+.foot .maker a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--teal); text-decoration-thickness: 1.5px; }
+/* The card's dashed tear line */
+.foot-end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 24px; margin-top: 16px; padding-top: 22px; color: #55605d; font-variant-numeric: tabular-nums;
+  background: repeating-linear-gradient(90deg, var(--teal) 0 5px, #0000 5px 10px) 0 0 / 100% 1.5px no-repeat; }
 
 @media (max-width: 1080px) {
   .tickets { grid-template-columns: 1fr 1fr; }
@@ -207,11 +253,13 @@ p { text-wrap: pretty; }
   .facts { margin-top: 250px; }
 }
 @media (max-width: 560px) {
-  .cta .btn { width: 100%; }
+  .try .btn { width: 100%; }
+  #own-line { flex-basis: 100%; max-width: none; }
+  .btn-get { padding-left: 22px; gap: 12px; line-height: 1.2; white-space: normal; }
   .stage { height: 500px; }
   .pile .card { --s: .7; }
   .tickets, .facts, .fields { grid-template-columns: minmax(0, 1fr); }
-  .foot-links { margin-left: 0; width: 100%; }
+  .foot-in { grid-template-columns: minmax(0, 1fr); gap: 28px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

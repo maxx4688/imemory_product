@@ -70,7 +70,7 @@ function points(shape, w, h) {
 }
 
 class Card {
-  constructor({ photo, alt, place, date, quote, shape, develop }) {
+  constructor({ photo, src = `images/${photo}.jpg`, alt, place, date, quote, shape, develop }) {
     this.shape = shape;
     this.el = document.createElement('div');
     this.el.className = 'card';
@@ -83,7 +83,7 @@ class Card {
       <p class="said"></p></div></div>`;
     this.$ = s => this.el.querySelector(s);
     const img = this.$('img');
-    img.src = `images/${photo}.jpg`;
+    img.src = src;
     img.alt = alt;
     this.$('.meta span').textContent = date;
     this.set({ place, quote });
@@ -138,18 +138,51 @@ const MEMORIES = [
 const pile = document.getElementById('pile');
 let cards = [], next = 0;
 const order = () => cards.forEach((c, i) => { c.el.dataset.p = i; c.el.inert = i > 0; });
-function deal(develop) {
-  const card = new Card({ ...MEMORIES[next++ % MEMORIES.length], develop }).mount(pile);
+function deal(develop, memory = MEMORIES[next++ % MEMORIES.length]) {
+  const card = new Card({ ...memory, develop }).mount(pile);
   cards.unshift(card);
   if (develop && !still) { card.el.classList.add('new'); card.el.offsetWidth; card.el.classList.remove('new'); }
   order();
   if (cards.length > 4) cards.pop().el.remove();
+  return card;
 }
 document.getElementById('shutter').addEventListener('click', () => {
   click('audio');
   deal(true);
+  ownLine.hidden = true; // the visitor's card is no longer on top
   document.querySelector('.shutter-hint').classList.add('gone');
 });
+
+// Hero: the visitor's own photo, read locally and never sent anywhere
+const ownFile = document.getElementById('own-file'), ownLine = document.getElementById('own-line'), ownNote = document.getElementById('own-note');
+const ownText = ownNote.textContent;
+let mine, ownUrl;
+document.getElementById('own').addEventListener('click', () => ownFile.click());
+ownFile.addEventListener('change', async () => {
+  const file = ownFile.files[0];
+  if (!file) return;
+  ownFile.value = ''; // so the same photo can be picked again
+  const src = URL.createObjectURL(file), test = new Image();
+  test.src = src;
+  try { await test.decode(); } catch {
+    URL.revokeObjectURL(src);
+    ownNote.textContent = 'This browser can’t open that file. Try a JPEG or PNG.';
+    return;
+  }
+  // Replace the last own card, so only one photo is held in memory.
+  if (mine) { cards = cards.filter(c => c !== mine); mine.el.remove(); URL.revokeObjectURL(ownUrl); }
+  ownUrl = src;
+  const d = new Date(), two = n => String(n).padStart(2, '0');
+  click('audio');
+  mine = deal(true, { src, alt: 'Your photo', place: 'Right here', date: `${d.getFullYear()}.${two(d.getMonth() + 1)}.${two(d.getDate())}`, quote: '', shape: 'stamp' });
+  ownNote.textContent = ownText;
+  document.getElementById('own-label').textContent = 'Try another photo';
+  ownLine.value = '';
+  ownLine.hidden = false;
+  if (matchMedia('(hover: hover)').matches) ownLine.focus({ preventScroll: true });
+  document.querySelector('.stage').scrollIntoView({ block: 'nearest' });
+});
+ownLine.addEventListener('input', () => mine.set({ quote: ownLine.value.trim() }));
 
 // Shape bench
 const bench = document.getElementById('bench'), picker = document.getElementById('picker');
@@ -185,11 +218,13 @@ document.getElementById('keys').addEventListener('click', e => {
   document.querySelectorAll('#keys button').forEach(o => o.classList.toggle('on', o === b));
 });
 
-// On an Android phone, the Android download comes first.
+// On an Android phone, the Android ticket comes first.
 if (/Android/i.test(navigator.userAgent)) {
-  const mac = document.querySelector('[data-get=mac]'), droid = document.querySelector('[data-get=android]');
-  mac.classList.replace('btn-paper', 'btn-line');
-  droid.classList.replace('btn-line', 'btn-paper');
+  const mac = document.querySelector('.tk-main'), droid = document.querySelector('.tk [href$=".apk"]').closest('.tk');
+  mac.classList.remove('tk-main');
+  droid.classList.add('tk-main');
+  mac.querySelector('.btn').classList.replace('btn-teal', 'btn-ink');
+  droid.querySelector('.btn').classList.replace('btn-ink', 'btn-teal');
   mac.before(droid);
 }
 
